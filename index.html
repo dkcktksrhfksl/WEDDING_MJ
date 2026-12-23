@@ -8,12 +8,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="김현기 ♥ 한명진 결혼합니다">
 <meta property="og:description" content="2027년 5월 1일 (토) 오후 5시 40분 · 서울 공군호텔">
-<meta property="og:image" content="https://dkcktksrhfksl.github.io/wedding_mellow/og_cover.jpg">
-<meta property="og:url" content="https://dkcktksrhfksl.github.io/wedding_mellow/">
+<meta property="og:image" content="https://dkcktksrhfksl.github.io/WEDDING_MJ/og_cover.jpg">
+<meta property="og:url" content="https://dkcktksrhfksl.github.io/WEDDING_MJ/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="김현기 ♥ 한명진 결혼합니다">
 <meta name="twitter:description" content="2027년 5월 1일 (토) 오후 5시 40분 · 서울 공군호텔">
-<meta name="twitter:image" content="https://dkcktksrhfksl.github.io/wedding_mellow/og_cover.jpg">
+<meta name="twitter:image" content="https://dkcktksrhfksl.github.io/WEDDING_MJ/og_cover.jpg">
 
 <style>
 @font-face { font-family: 'InstrumentSerifLocal'; src: url('InstrumentSerif-Regular.woff') format('woff'); font-weight: 400; font-style: normal; font-display: swap; }
@@ -1193,31 +1193,66 @@ mark.hl {
     btn.addEventListener('click', function () { copyText(btn.getAttribute('data-copy'), '계좌번호가 복사되었어요'); });
   });
 
-  /* Guestbook & RSVP (localStorage) */
+  /* Google Sheets Backend (Guestbook + RSVP — shared with Moment) */
+  var SHEET_URL = 'https://script.google.com/macros/s/AKfycbziuAN4pJ5732IM6SxSAf1J5IzWwN8lkryDlSg5_Hv-t88P5Bqge0cEgKwjMgECVJUk/exec';
   var PK = 'mellow_';
-  function renderGb() {
-    var list = $('gbList'), arr = [];
-    for (var i = 0; i < localStorage.length; i++) {
-      var k = localStorage.key(i);
-      if (k && k.indexOf(PK + 'gb:') === 0) {
-        try { arr.push(JSON.parse(localStorage.getItem(k))); } catch (e) {}
-      }
-    }
-    arr.sort(function (a, b) { return b.ts - a.ts; });
-    list.innerHTML = arr.map(function (it) {
-      var d = new Date(it.ts);
-      var ds = d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
-      return '<div class="gb-item"><div class="gb-head"><strong>' + it.name.replace(/</g,'&lt;') + '</strong><span>' + ds + '</span></div><div class="gb-msg">' + it.msg.replace(/</g,'&lt;') + '</div></div>';
-    }).join('');
+
+  function drawGuestbook(items) {
+    var list = $('gbList');
+    list.innerHTML = '';
+    items.forEach(function (entry) {
+      var div = document.createElement('div');
+      div.className = 'gb-item';
+      var head = document.createElement('div');
+      head.className = 'gb-head';
+      var nameEl = document.createElement('strong');
+      nameEl.textContent = entry.name || '';
+      var dateEl = document.createElement('span');
+      dateEl.textContent = entry.date || '';
+      head.appendChild(nameEl);
+      head.appendChild(dateEl);
+      var msgEl = document.createElement('div');
+      msgEl.className = 'gb-msg';
+      msgEl.textContent = entry.msg || '';
+      div.appendChild(head);
+      div.appendChild(msgEl);
+      list.appendChild(div);
+    });
   }
-  $('gbForm').addEventListener('submit', function (e) {
+  function renderGb() {
+    fetch(SHEET_URL + '?t=' + Date.now())
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res && res.ok && Array.isArray(res.items)) {
+          drawGuestbook(res.items);
+        }
+      })
+      .catch(function () {});
+  }
+  var gbForm = $('gbForm');
+  gbForm.addEventListener('submit', function (e) {
     e.preventDefault();
     var name = $('gbName').value.trim(), msg = $('gbMsg').value.trim();
     if (!name || !msg) { showToast('이름과 메시지를 입력해 주세요'); return; }
-    var ts = Date.now();
-    try { localStorage.setItem(PK + 'gb:' + ts, JSON.stringify({ name: name, msg: msg, ts: ts })); } catch (err) {}
-    $('gbName').value = ''; $('gbMsg').value = '';
-    renderGb(); showToast('축하 메시지가 남겨졌어요');
+    var submitBtn = gbForm.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    fetch(SHEET_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ type: 'guestbook', name: name, msg: msg })
+    })
+      .then(function (r) { return r.json(); })
+      .then(function () {
+        $('gbName').value = ''; $('gbMsg').value = '';
+        showToast('축하 메시지가 남겨졌어요');
+        renderGb();
+      })
+      .catch(function () {
+        showToast('등록하지 못했어요. 잠시 후 다시 시도해 주세요');
+      })
+      .finally(function () {
+        if (submitBtn) submitBtn.disabled = false;
+      });
   });
   renderGb();
 
@@ -1233,23 +1268,38 @@ mark.hl {
   }
   var getSide = setupSeg('rsvSide'), getAttend = setupSeg('rsvAttend');
   function renderRsvp() {
-    var total = 0, yes = 0;
-    for (var i = 0; i < localStorage.length; i++) {
-      var k = localStorage.key(i);
-      if (k && k.indexOf(PK + 'rsvp:') === 0) {
-        try { var it = JSON.parse(localStorage.getItem(k)); total++; if (it.attend === '참석') yes += Number(it.count || 1); } catch (e) {}
-      }
-    }
-    $('rsvSum').textContent = total ? ('현재 회신 ' + total + '건 · 참석 ' + yes + '명') : '';
+    $('rsvSum').textContent = (localStorage.getItem(PK + 'rsvp_sent') === '1')
+      ? '신랑·신부에게 참석 의사가 전달되었습니다.'
+      : '';
   }
-  $('rsvpForm').addEventListener('submit', function (e) {
+  var rsvpForm = $('rsvpForm');
+  rsvpForm.addEventListener('submit', function (e) {
     e.preventDefault();
-    var name = $('rsvName').value.trim(), count = Number($('rsvCount').value || 1);
+    var name = $('rsvName').value.trim();
     if (!name) { showToast('성함을 입력해 주세요'); return; }
-    var ts = Date.now();
-    try { localStorage.setItem(PK + 'rsvp:' + ts, JSON.stringify({ name: name, side: getSide(), attend: getAttend(), count: count, ts: ts })); } catch (err) {}
-    $('rsvName').value = ''; $('rsvCount').value = '1';
-    renderRsvp(); showToast('참석 여부가 전달되었어요');
+    var attend = getAttend();
+    var side = getSide();
+    var count = attend === '참석' ? Math.min(10, Math.max(1, Number($('rsvCount').value) || 1)) : 0;
+    var submitBtn = rsvpForm.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    fetch(SHEET_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ type: 'rsvp', side: side, name: name, attend: attend, meal: '', count: count })
+    })
+      .then(function (r) { return r.json(); })
+      .then(function () {
+        $('rsvName').value = ''; $('rsvCount').value = '1';
+        try { localStorage.setItem(PK + 'rsvp_sent', '1'); } catch (err) {}
+        renderRsvp();
+        showToast(attend === '참석' ? '참석 의사가 전달되었어요' : '의사가 전달되었어요. 감사합니다');
+      })
+      .catch(function () {
+        showToast('전달하지 못했어요. 잠시 후 다시 시도해 주세요');
+      })
+      .finally(function () {
+        if (submitBtn) submitBtn.disabled = false;
+      });
   });
   renderRsvp();
 
