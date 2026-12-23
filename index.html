@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>김현기 ♥ 한명진 청첩장 · Mellow Morning</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="김현기 ♥ 한명진 결혼합니다">
+<meta property="og:description" content="2027년 5월 1일 (토) 오후 5시 40분 · 서울 공군호텔">
+<meta property="og:image" content="https://dkcktksrhfksl.github.io/wedding_mellow/og_cover.jpg">
+<meta property="og:url" content="https://dkcktksrhfksl.github.io/wedding_mellow/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="김현기 ♥ 한명진 결혼합니다">
+<meta name="twitter:description" content="2027년 5월 1일 (토) 오후 5시 40분 · 서울 공군호텔">
+<meta name="twitter:image" content="https://dkcktksrhfksl.github.io/wedding_mellow/og_cover.jpg">
+
+<style>
+@font-face { font-family: 'InstrumentSerifLocal'; src: url('InstrumentSerif-Regular.woff') format('woff'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'InstrumentSerifLocal'; src: url('InstrumentSerif-Italic.woff') format('woff'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'PlayfairLocal'; src: url('PlayfairDisplay-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'PlayfairLocal'; src: url('PlayfairDisplay-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: swap; }
+
+:root {
+  --bg: #F3F1EC;
+  --paper: #FAF8F4;
+  --paper-deep: #F2EFE8;
+  --ink: #1A1A1A;
+  --muted: #6C665D;
+  --line: rgba(26, 26, 26, 0.14);
+  --line-strong: rgba(26, 26, 26, 0.72);
+  --sans: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  --serif: 'InstrumentSerifLocal', 'PlayfairLocal', 'Pretendard', serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  overflow-x: hidden;
+  padding-bottom: calc(28px + env(safe-area-inset-bottom));
+}
+button, input, textarea, select { font-family: var(--sans); color: inherit; }
+a { color: inherit; text-decoration: none; }
+
+.page {
+  max-width: 440px;
+  margin: 0 auto;
+  background: var(--paper);
+  min-height: 100vh;
+  position: relative;
+  box-shadow: 0 0 40px rgba(26, 26, 26, 0.06);
+}
+
+/* Floating BGM vinyl LP button */
+.bgm-btn {
+  position: fixed;
+  top: calc(14px + env(safe-area-inset-top));
+  right: 14px;
+  z-index: 40;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid #1A1A1A;
+  padding: 0;
+  background:
+    radial-gradient(circle at center, #1A1A1A 0 11%, #FAF8F4 12% 28%, #1A1A1A 29% 31%),
+    repeating-radial-gradient(circle at center, #161616 0 2px, #2b2926 2.5px 3.5px);
+  box-shadow: 0 4px 14px rgba(26,26,26,0.24);
+  cursor: pointer;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+.bgm-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 40deg, transparent 0 48deg, rgba(255,255,255,0.22) 66deg, transparent 88deg 228deg, rgba(255,255,255,0.18) 246deg, transparent 268deg);
+  pointer-events: none;
+}
+.bgm-btn::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: #1A1A1A;
+  transform: translate(-50%, -50%);
+}
+.bgm-btn.playing { animation: spin 4.2s linear infinite; }
+.bgm-btn:not(.playing) { opacity: 0.78; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.divider-art-wrap {
+  text-align: center;
+  margin: 34px auto 4px;
+}
+.divider-cake {
+  width: 110px;
+  height: auto;
+  display: block;
+  margin: 0 auto 12px;
+}
+.divider-caption {
+  font-family: var(--serif);
+  font-size: 32px;
+  line-height: 0.96;
+  color: var(--ink);
+  transform: scaleX(0.84);
+}
+.divider-caption em {
+  display: block;
+  font-style: italic;
+  font-size: 24px;
+  margin-top: 2px;
+}
+.divider-swans {
+  width: 146px;
+  height: auto;
+  display: block;
+  margin: 0 auto 24px;
+  opacity: 0.9;
+}
+
+/* Typography helpers */
+.condensed {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  display: inline-block;
+  transform: scaleX(0.84);
+  transform-origin: center;
+}
+.paren {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+mark.hl {
+  background: linear-gradient(transparent 58%, rgba(26, 26, 26, 0.09) 58%);
+  color: inherit;
+  padding: 0 2px;
+}
+
+/* 0. Hero Sheet */
+.hero {
+  background: var(--paper);
+  padding: 58px 24px 66px;
+  text-align: center;
+  position: relative;
+}
+.hero-title {
+  font-family: var(--serif);
+  font-size: 56px;
+  line-height: 0.88;
+  font-weight: 400;
+  color: var(--ink);
+  transform: scaleX(0.82);
+  transform-origin: center;
+  margin-bottom: 42px;
+}
+.hero-title em {
+  display: block;
+  font-style: italic;
+  font-size: 46px;
+  margin-top: 2px;
+}
+.hero-art {
+  width: 224px;
+  max-width: 68%;
+  height: auto;
+  display: block;
+  margin: 0 auto 44px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+.hero-date-wrap { margin-bottom: 48px; }
+.hero-date {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding-bottom: 5px;
+  border-bottom: 1.5px solid var(--ink);
+}
+.hero-names-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 8px;
+  max-width: 340px;
+  margin: 0 auto;
+}
+.hero-person { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.hero-person .kr { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; color: var(--muted); }
+.hero-person .en {
+  font-family: var(--serif);
+  font-size: 30px;
+  line-height: 1;
+  transform: scaleX(0.76);
+  white-space: nowrap;
+}
+.hero-plus {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 300;
+  line-height: 1;
+  padding-bottom: 3px;
+  color: var(--ink);
+}
+
+/* Stacked editorial sheet */
+.sheet {
+  background: var(--paper);
+  border-radius: 26px 26px 0 0;
+  box-shadow: 0 -10px 28px rgba(26, 26, 26, 0.06);
+  padding: 26px 22px 46px;
+  position: relative;
+  margin-top: -18px;
+  border-top: 1px solid rgba(26,26,26,0.06);
+}
+.sheet.tight-top { margin-top: 0; border-radius: 0; box-shadow: none; border-top: 1px solid var(--line); }
+
+.sheet-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.sheet-meta .ul {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding-bottom: 3px;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.cover-photo-wrap {
+  width: 72%;
+  max-width: 268px;
+  margin: 14px auto 0;
+  overflow: hidden;
+  background: var(--paper-deep);
+}
+.cover-photo-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: grayscale(100%) contrast(1.04);
+}
+.cover-caption {
+  width: 72%;
+  max-width: 268px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px auto 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.cover-caption .date-ul {
+  border-bottom: 1.5px solid var(--ink);
+  padding-bottom: 2px;
+}
+
+/* Section header */
+.sec-head {
+  text-align: center;
+  margin-bottom: 26px;
+}
+.sec-head h2 {
+  font-family: var(--serif);
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 1;
+  transform: scaleX(0.84);
+  margin-top: 10px;
+}
+
+/* 01. Invitation */
+.invite-art {
+  width: 112px;
+  height: auto;
+  display: block;
+  margin: 6px auto 18px;
+  opacity: 0.92;
+}
+.invite-body {
+  text-align: center;
+  font-size: 14.5px;
+  line-height: 2.05;
+  color: #2C2925;
+  word-break: keep-all;
+}
+.invite-body p + p { margin-top: 16px; }
+
+/* Cats */
+.cats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 30px 0 22px;
+}
+.cat-card {
+  margin: 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 6px 6px 10px;
+  text-align: center;
+}
+.cat-card img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+}
+.cat-card figcaption {
+  margin-top: 8px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.cat-note {
+  text-align: center;
+  font-size: 13.5px;
+  line-height: 1.95;
+  color: #3A352F;
+  word-break: keep-all;
+  margin-bottom: 28px;
+}
+
+/* Parents Box */
+.parents-grid {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+}
+.p-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.p-row .role { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; color: var(--muted); }
+.p-row .parents { font-weight: 400; color: var(--ink); }
+.p-row .rel { font-size: 12px; color: var(--muted); }
+.p-row .name { font-size: 16px; font-weight: 700; color: var(--ink); }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 26px;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  margin-top: 22px;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-outline:active { background: var(--ink); color: var(--paper); }
+
+/* 02. The Day */
+.day-big {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 6px 0 8px;
+}
+.day-big span {
+  font-family: var(--serif);
+  font-size: 62px;
+  line-height: 0.9;
+  transform: scaleX(0.84);
+}
+.day-big .dot {
+  font-size: 28px;
+  color: var(--muted);
+  transform: none;
+}
+.day-sub {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.day-kr {
+  text-align: center;
+  font-size: 14px;
+  color: var(--ink);
+  margin-bottom: 24px;
+}
+
+.cal {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 18px 8px;
+  max-width: 340px;
+  margin: 0 auto;
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 12px;
+  text-align: center;
+  font-size: 12.5px;
+}
+.cal-dow { font-size: 10.5px; font-weight: 600; color: var(--muted); letter-spacing: 0.08em; margin-bottom: 4px; }
+.cal-d { height: 32px; display: flex; align-items: center; justify-content: center; color: #3D3831; }
+.cal-d.sun { color: #9A4B42; }
+.cal-d.wed { position: relative; color: var(--paper); font-weight: 700; z-index: 1; }
+.cal-d.wed::before {
+  content: '';
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--ink);
+  z-index: -1;
+}
+
+.cd-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  max-width: 340px;
+  margin: 22px auto 14px;
+  text-align: center;
+}
+.cd-box b {
+  display: block;
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.05;
+  transform: scaleX(0.86);
+}
+.cd-box span {
+  display: block;
+  margin-top: 4px;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+.cd-msg {
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+.cd-msg strong { color: var(--ink); font-weight: 600; }
+
+/* 03. Gallery (Moment v2 balanced collage + horizontal slider) */
+.gal-cols {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.gal-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.gal-col.left { width: 47.5%; }
+.gal-col.right { width: 52.5%; padding-top: 68px; }
+.gal-item {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--paper-deep);
+  cursor: pointer;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+.gal-item:active { opacity: 0.85; }
+.gal-item img { width: 100%; height: auto; display: block; }
+
+.gal-slider-wrap { position: relative; margin-top: 28px; }
+.gal-slider {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.gal-slider::-webkit-scrollbar { display: none; }
+.gal-slide { flex: 0 0 100%; min-width: 100%; scroll-snap-align: center; }
+.gal-slide .gal-item img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: center 45%; display: block; }
+.gal-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(250, 248, 244, 0.88);
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(26, 26, 26, 0.14);
+}
+.gal-nav.prev { left: 10px; }
+.gal-nav.next { right: 10px; }
+.gal-dots { display: flex; justify-content: center; gap: 7px; margin-top: 12px; }
+.gal-dot { width: 6px; height: 6px; border-radius: 50%; border: 0; padding: 0; background: rgba(26,26,26,0.2); cursor: pointer; }
+.gal-dot.active { background: var(--ink); transform: scale(1.25); }
+.gal-count { text-align: center; margin-top: 8px; font-size: 11px; letter-spacing: 0.14em; color: var(--muted); }
+.gal-hint { text-align: center; margin-top: 12px; font-size: 11.5px; color: var(--muted); }
+
+/* 04. Location */
+.loc-venue { text-align: center; font-size: 18px; font-weight: 700; color: var(--ink); }
+.loc-hall { text-align: center; font-size: 14px; color: var(--muted); margin-top: 4px; }
+.loc-addr { text-align: center; font-size: 13px; color: var(--ink); margin-top: 8px; }
+.map-box {
+  margin-top: 20px;
+  border: 1px solid var(--line);
+  background: var(--paper-deep);
+  overflow: hidden;
+}
+.map-box iframe { width: 100%; height: 220px; border: 0; display: block; }
+.loc-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.loc-actions a, .loc-actions button {
+  min-height: 44px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.loc-actions a:active, .loc-actions button:active { background: var(--ink); color: var(--paper); }
+.info-list { margin-top: 26px; border-top: 1px solid var(--line); }
+.info-row { padding: 16px 2px; border-bottom: 1px solid var(--line); }
+.info-row h4 { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; margin-bottom: 6px; color: var(--ink); }
+.info-row p { font-size: 13.5px; line-height: 1.8; color: #3D3831; }
+
+/* 05. With Gratitude — Stacked List */
+.acc-group-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  margin: 22px 0 6px;
+}
+.acc-group-label:first-of-type { margin-top: 6px; }
+.acc-panel { display: block; border-top: 1px solid var(--line); }
+.acc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 2px;
+  border-bottom: 1px solid var(--line);
+}
+.acc-who { font-size: 12.5px; color: var(--muted); }
+.acc-who strong { color: var(--ink); font-weight: 600; }
+.acc-num { margin-top: 3px; font-size: 13.5px; font-weight: 500; color: var(--ink); user-select: text; }
+.acc-num.pending { color: var(--muted); font-weight: 400; }
+.btn-copy {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--ink);
+  background: transparent;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.btn-copy:active { background: var(--ink); color: var(--paper); }
+
+/* 06 & 07. Guestbook & RSVP */
+.field { margin-bottom: 12px; }
+.flabel { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 6px; }
+.input, .textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  font-size: 14px;
+  color: var(--ink);
+  border-radius: 0;
+  outline: none;
+}
+.textarea { min-height: 92px; resize: vertical; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.seg button {
+  min-height: 44px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  font-size: 13px;
+  cursor: pointer;
+}
+.seg button.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.btn-solid {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  margin-top: 6px;
+}
+.btn-solid:active { opacity: 0.86; }
+.gb-list { margin-top: 20px; border-top: 1px solid var(--line); }
+.gb-item { padding: 14px 2px; border-bottom: 1px solid var(--line); }
+.gb-head { font-size: 12.5px; }
+.gb-head span { color: var(--muted); margin-left: 6px; font-size: 11.5px; }
+.gb-msg { margin-top: 4px; font-size: 14px; line-height: 1.75; color: #2C2925; white-space: pre-wrap; }
+.rsvp-sum { text-align: center; font-size: 12px; color: var(--muted); margin-top: 12px; }
+
+/* SHARE Footer */
+.foot { padding: 48px 24px 24px; text-align: center; border-top: 1px solid var(--line); }
+.foot-rule { display: block; width: 28px; height: 1px; margin: 0 auto 28px; background: rgba(26,26,26,0.28); }
+.share-label { font-size: 12px; font-weight: 600; letter-spacing: 5px; padding-left: 5px; color: var(--muted); margin-bottom: 10px; }
+.share-sub { font-size: 14.5px; color: var(--ink); margin-bottom: 26px; }
+.share-btns { display: flex; justify-content: center; gap: 24px; }
+.share-btn { display: flex; flex-direction: column; align-items: center; gap: 9px; min-width: 60px; background: none; border: 0; cursor: pointer; }
+.share-icon {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: rgba(26, 26, 26, 0.06);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink);
+}
+.share-btn:active .share-icon { background: rgba(26, 26, 26, 0.14); transform: scale(0.95); }
+.share-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.share-icon svg.fill { fill: currentColor; stroke: none; }
+.share-btn span { font-size: 10px; font-weight: 600; letter-spacing: 2.2px; padding-left: 2.2px; color: var(--muted); }
+.foot-sign { margin-top: 32px; font-size: 11px; color: var(--muted); letter-spacing: 0.08em; }
+
+/* Lightbox & Contact Sheet & Toast */
+.lightbox {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(18, 17, 15, 0.94);
+  display: none; align-items: center; justify-content: center;
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 92vw; max-height: 82vh; object-fit: contain; display: block; }
+.lb-close, .lb-nav {
+  position: fixed; border: 0; background: rgba(255,255,255,0.14); color: #fff;
+  width: 44px; height: 44px; border-radius: 50%; font-size: 24px; cursor: pointer;
+}
+.lb-close { top: calc(16px + env(safe-area-inset-top)); right: 16px; }
+.lb-nav { top: 50%; transform: translateY(-50%); }
+.lb-nav.prev { left: 12px; }
+.lb-nav.next { right: 12px; }
+.lb-count { position: fixed; bottom: calc(22px + env(safe-area-inset-bottom)); color: #fff; font-size: 12px; letter-spacing: 2px; }
+
+.modal {
+  position: fixed; inset: 0; z-index: 55;
+  background: rgba(26, 26, 26, 0.48);
+  display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.modal.open { display: flex; }
+.modal-card {
+  width: 100%; max-width: 340px; background: var(--paper); border: 1px solid var(--ink);
+  padding: 26px 20px 20px; text-align: center; position: relative;
+}
+.modal-close { position: absolute; top: 8px; right: 10px; background: none; border: 0; font-size: 22px; width: 38px; height: 38px; cursor: pointer; }
+.contact-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 2px; border-top: 1px solid var(--line); font-size: 13.5px; }
+.contact-row a { border: 1px solid var(--ink); padding: 6px 12px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));
+  transform: translateX(-50%); background: var(--ink); color: var(--paper);
+  padding: 11px 18px; font-size: 12.5px; z-index: 80;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s ease; white-space: nowrap;
+}
+.toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
+<button type="button" class="bgm-btn" id="bgmToggle" aria-label="배경음악 재생 또는 정지"></button>
+
+<div class="page">
+
+  <!-- 0. Hero -->
+  <header class="hero">
+    <h1 class="hero-title">Wedding<em>(a little love story)</em></h1>
+    <img class="hero-art" src="art-dove-pixel-clear.png" alt="픽셀 비둘기와 별 일러스트">
+    <div class="hero-date-wrap">
+      <span class="hero-date">MAY 01, 2027 (SAT)</span>
+    </div>
+    <div class="hero-names-row">
+      <div class="hero-person">
+        <span class="kr">( 김현기 )</span>
+        <span class="en">HYEONGI</span>
+      </div>
+      <div class="hero-plus">+</div>
+      <div class="hero-person">
+        <span class="kr">( 한명진 )</span>
+        <span class="en">MYEONGJIN</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Stacked Cover Photo Sheet -->
+  <section class="sheet">
+    <div class="sheet-meta">
+      <span class="paren">( WE ARE GETTING MARRIED )</span>
+      <span class="ul">2027</span>
+    </div>
+    <div class="cover-photo-wrap">
+      <img src="hero.jpg" alt="김현기 한명진 웨딩 메인 사진">
+    </div>
+    <div class="cover-caption">
+      <span>HYEONGI + MYEONGJIN</span>
+      <span class="date-ul">05.01 (SAT)</span>
+    </div>
+  </section>
+
+  <!-- 01. Invitation -->
+  <section class="sheet tight-top" id="invitation">
+    <div class="sheet-meta">
+      <span class="paren">( 01 )</span>
+      <span class="ul">초대합니다</span>
+    </div>
+    <div class="sec-head">
+      <h2>Invitation</h2>
+    </div>
+    <img class="invite-art" src="art-bouquet-clear.png" alt="꽃다발 잉크 일러스트">
+
+    <div class="cats">
+      <figure class="cat-card">
+        <img src="bami_3s.gif" alt="첫째 한밤이">
+        <figcaption>첫째 한밤</figcaption>
+      </figure>
+      <figure class="cat-card">
+        <img src="owol_3s.gif" alt="둘째 김오월">
+        <figcaption>둘째 김오월</figcaption>
+      </figure>
+    </div>
+    <p class="cat-note">
+      안녕하세요, 이 집 첫째 한밤이입니다.<br>
+      저희 집 집사 둘이 드디어 결혼을 합니다.<br>
+      밥 주는 시간을 잘 지키고 서로를 저희만큼이나 아끼기에 허락하였습니다.<br>
+      저희는 집을 지켜야 해서 못 갑니다. 대신 가셔서 많이 축하해 주세요.<br>
+      🐾 첫째 한밤, 둘째 김오월 올림 🐾
+    </p>
+
+    <div class="parents-grid">
+      <div class="p-row">
+        <span class="role">( GROOM )</span>
+        <span class="parents">김진순 · 김민주</span>
+        <span class="rel">의 아들</span>
+        <strong class="name">김현기</strong>
+      </div>
+      <div class="p-row">
+        <span class="role">( BRIDE )</span>
+        <span class="parents">한상민 · 박경례</span>
+        <span class="rel">의 딸</span>
+        <strong class="name">한명진</strong>
+      </div>
+    </div>
+    <div style="text-align:center;">
+      <button type="button" class="btn-outline" id="contactBtn">연락하기</button>
+    </div>
+  </section>
+
+  <!-- 02. The Day -->
+  <section class="sheet tight-top" id="date">
+    <div class="sheet-meta">
+      <span class="paren">( 02 )</span>
+      <span class="ul">예식 일시</span>
+    </div>
+    <div class="sec-head">
+      <h2>The Day</h2>
+    </div>
+    <div class="day-big">
+      <span>05</span>
+      <span class="dot">·</span>
+      <span>01</span>
+    </div>
+    <p class="day-sub">SATURDAY 5:40 PM</p>
+    <p class="day-kr">2027년 5월 1일 토요일 오후 5시 40분</p>
+
+    <div class="cal">
+      <div class="cal-grid">
+        <div class="cal-dow">S</div><div class="cal-dow">M</div><div class="cal-dow">T</div><div class="cal-dow">W</div><div class="cal-dow">T</div><div class="cal-dow">F</div><div class="cal-dow">S</div>
+        <div></div><div></div><div></div><div></div><div></div><div></div><div class="cal-d wed">1</div>
+        <div class="cal-d sun">2</div><div class="cal-d">3</div><div class="cal-d">4</div><div class="cal-d">5</div><div class="cal-d">6</div><div class="cal-d">7</div><div class="cal-d">8</div>
+        <div class="cal-d sun">9</div><div class="cal-d">10</div><div class="cal-d">11</div><div class="cal-d">12</div><div class="cal-d">13</div><div class="cal-d">14</div><div class="cal-d">15</div>
+        <div class="cal-d sun">16</div><div class="cal-d">17</div><div class="cal-d">18</div><div class="cal-d">19</div><div class="cal-d">20</div><div class="cal-d">21</div><div class="cal-d">22</div>
+        <div class="cal-d sun">23</div><div class="cal-d">24</div><div class="cal-d">25</div><div class="cal-d">26</div><div class="cal-d">27</div><div class="cal-d">28</div><div class="cal-d">29</div>
+        <div class="cal-d sun">30</div><div class="cal-d">31</div><div></div><div></div><div></div><div></div><div></div>
+      </div>
+    </div>
+
+    <div class="cd-row">
+      <div class="cd-box"><b id="cdD">–</b><span>( DAYS )</span></div>
+      <div class="cd-box"><b id="cdH">–</b><span>( HRS )</span></div>
+      <div class="cd-box"><b id="cdM">–</b><span>( MIN )</span></div>
+      <div class="cd-box"><b id="cdS">–</b><span>( SEC )</span></div>
+    </div>
+    <p class="cd-msg">현기 ♥ 명진의 결혼식이 <strong id="cdText">–일</strong> 남았습니다.</p>
+    <div class="divider-art-wrap">
+      <img class="divider-cake" src="art-cake-clear.png" alt="촛불 웨딩 케이크 일러스트">
+      <p class="divider-caption">With love,<em>(we begin)</em></p>
+    </div>
+  </section>
+
+  <!-- 03. Gallery -->
+  <section class="sheet tight-top" id="gallery">
+    <div class="sheet-meta">
+      <span class="paren">( 03 )</span>
+      <span class="ul">우리의 순간</span>
+    </div>
+    <div class="sec-head">
+      <h2>Gallery</h2>
+    </div>
+    <div class="gal-cols">
+      <div class="gal-col left">
+        <button type="button" class="gal-item" data-i="0" aria-label="사진 1 크게 보기"><img src="photo2.jpg" alt="웨딩 스냅 1"></button>
+        <button type="button" class="gal-item" data-i="2" aria-label="사진 3 크게 보기"><img src="photo17.jpg" alt="웨딩 스냅 3"></button>
+        <button type="button" class="gal-item" data-i="4" aria-label="사진 5 크게 보기"><img src="photo18.jpg" alt="웨딩 스냅 5"></button>
+        <button type="button" class="gal-item" data-i="6" aria-label="사진 7 크게 보기"><img src="photo4.jpg" alt="웨딩 스냅 7"></button>
+        <button type="button" class="gal-item" data-i="8" aria-label="사진 9 크게 보기"><img src="photo6.jpg" alt="웨딩 스냅 9"></button>
+        <button type="button" class="gal-item" data-i="10" aria-label="사진 11 크게 보기"><img src="photo20.jpg" alt="웨딩 스냅 11"></button>
+      </div>
+      <div class="gal-col right">
+        <button type="button" class="gal-item" data-i="1" aria-label="사진 2 크게 보기"><img src="photo5.jpg" alt="웨딩 스냅 2"></button>
+        <button type="button" class="gal-item" data-i="3" aria-label="사진 4 크게 보기"><img src="photo14.jpg" alt="웨딩 스냅 4"></button>
+        <button type="button" class="gal-item" data-i="5" aria-label="사진 6 크게 보기"><img src="photo16.jpg" alt="웨딩 스냅 6"></button>
+        <button type="button" class="gal-item" data-i="7" aria-label="사진 8 크게 보기"><img src="photo12.jpg" alt="웨딩 스냅 8"></button>
+        <button type="button" class="gal-item" data-i="9" aria-label="사진 10 크게 보기"><img src="photo8.jpg" alt="웨딩 스냅 10"></button>
+      </div>
+    </div>
+
+    <div class="gal-slider-wrap">
+      <button type="button" class="gal-nav prev" id="galPrev" aria-label="이전 가로 사진">‹</button>
+      <div class="gal-slider" id="galSlider">
+        <div class="gal-slide"><button type="button" class="gal-item" data-i="11" aria-label="사진 12 크게 보기"><img src="photo1.jpg" alt="웨딩 스냅 12"></button></div>
+        <div class="gal-slide"><button type="button" class="gal-item" data-i="12" aria-label="사진 13 크게 보기"><img src="photo3.jpg" alt="웨딩 스냅 13"></button></div>
+        <div class="gal-slide"><button type="button" class="gal-item" data-i="13" aria-label="사진 14 크게 보기"><img src="photo13.jpg" alt="웨딩 스냅 14"></button></div>
+        <div class="gal-slide"><button type="button" class="gal-item" data-i="14" aria-label="사진 15 크게 보기"><img src="photo7_bw.jpg" alt="웨딩 스냅 흑백 1"></button></div>
+        <div class="gal-slide"><button type="button" class="gal-item" data-i="15" aria-label="사진 16 크게 보기"><img src="photo11_bw.jpg" alt="웨딩 스냅 흑백 2"></button></div>
+        <div class="gal-slide"><button type="button" class="gal-item" data-i="16" aria-label="사진 17 크게 보기"><img src="photo10.jpg" alt="웨딩 스냅 17"></button></div>
+      </div>
+      <button type="button" class="gal-nav next" id="galNext" aria-label="다음 가로 사진">›</button>
+      <div class="gal-dots" id="galDots"></div>
+      <p class="gal-count" id="galCount">1 / 6</p>
+    </div>
+    <p class="gal-hint">사진을 누르면 크게 볼 수 있어요</p>
+  </section>
+
+  <!-- 04. Location -->
+  <section class="sheet tight-top" id="location">
+    <div class="sheet-meta">
+      <span class="paren">( 04 )</span>
+      <span class="ul">오시는 길</span>
+    </div>
+    <div class="sec-head">
+      <h2>Location</h2>
+    </div>
+    <p class="loc-venue">서울 공군호텔</p>
+    <p class="loc-hall">3층 그랜드볼룸</p>
+    <p class="loc-addr">서울 영등포구 여의대방로 259</p>
+    <div class="map-box">
+      <iframe src="https://maps.google.com/maps?q=37.5103,126.9247&z=16&output=embed" loading="lazy" title="서울 공군호텔 지도"></iframe>
+    </div>
+    <div class="loc-actions">
+      <a href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%EA%B3%B5%EA%B5%B0%ED%98%B8%ED%85%94" target="_blank" rel="noopener">지도 앱으로 열기</a>
+      <button type="button" id="copyAddr">주소 복사</button>
+    </div>
+    <div class="info-list">
+      <div class="info-row">
+        <h4>지하철</h4>
+        <p><mark class="hl">1호선 · 신림선 대방역 5번 출구</mark> — 도보 5분<br>신림선 서울지방병무청역 2번 출구 — 도보 9분<br>7호선 보라매역 7번 출구 — 도보 15분</p>
+      </div>
+      <div class="info-row">
+        <h4>주차 안내</h4>
+        <p>지상·지하주차장 <mark class="hl">600~1,000대</mark> 이용 가능하며, 만차 시 군인아파트 우주마루(150대)로 안내됩니다. <mark class="hl">하객 3시간 무료 주차</mark>가 제공됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. With Gratitude -->
+  <section class="sheet tight-top" id="account">
+    <div class="sheet-meta">
+      <span class="paren">( 05 )</span>
+      <span class="ul">마음 전하실 곳</span>
+    </div>
+    <div class="sec-head">
+      <h2>With Gratitude</h2>
+    </div>
+    <p class="acc-group-label">( GROOM SIDE · 신랑측 )</p>
+    <div class="acc-panel" id="tab-groom">
+      <div class="acc-row">
+        <div>
+          <div class="acc-who">신랑 · <strong>김현기</strong></div>
+          <div class="acc-num">신한 110-504-500630</div>
+        </div>
+        <button type="button" class="btn-copy" data-copy="신한 110-504-500630">COPY</button>
+      </div>
+      <div class="acc-row">
+        <div>
+          <div class="acc-who">아버지 · <strong>김진순</strong></div>
+          <div class="acc-num">농협 312-0136-4057-11</div>
+        </div>
+        <button type="button" class="btn-copy" data-copy="농협 312-0136-4057-11">COPY</button>
+      </div>
+      <div class="acc-row">
+        <div>
+          <div class="acc-who">어머니 · <strong>김민주</strong></div>
+          <div class="acc-num">농협 351-0840-0983-73</div>
+        </div>
+        <button type="button" class="btn-copy" data-copy="농협 351-0840-0983-73">COPY</button>
+      </div>
+    </div>
+    <p class="acc-group-label">( BRIDE SIDE · 신부측 )</p>
+    <div class="acc-panel" id="tab-bride">
+      <div class="acc-row">
+        <div>
+          <div class="acc-who">신부 · <strong>한명진</strong></div>
+          <div class="acc-num">카카오뱅크 3333-02-3273083</div>
+        </div>
+        <button type="button" class="btn-copy" data-copy="카카오뱅크 3333-02-3273083">COPY</button>
+      </div>
+      <div class="acc-row">
+        <div>
+          <div class="acc-who">아버지 · <strong>한상민</strong></div>
+          <div class="acc-num pending">계좌번호 준비 중</div>
+        </div>
+      </div>
+      <div class="acc-row">
+        <div>
+          <div class="acc-who">어머니 · <strong>박경례</strong></div>
+          <div class="acc-num">농협 107-12-229484</div>
+        </div>
+        <button type="button" class="btn-copy" data-copy="농협 107-12-229484">COPY</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06. Guest Book -->
+  <section class="sheet tight-top" id="guestbook">
+    <div class="sheet-meta">
+      <span class="paren">( 06 )</span>
+      <span class="ul">방명록</span>
+    </div>
+    <div class="sec-head">
+      <h2>Guest Book</h2>
+    </div>
+    <form id="gbForm">
+      <div class="field">
+        <label class="flabel" for="gbName">( NAME )</label>
+        <input class="input" id="gbName" type="text" placeholder="이름을 입력해 주세요">
+      </div>
+      <div class="field">
+        <label class="flabel" for="gbMsg">( MESSAGE )</label>
+        <textarea class="textarea" id="gbMsg" placeholder="따뜻한 축하의 한마디를 남겨 주세요"></textarea>
+      </div>
+      <button type="submit" class="btn-solid">메시지 남기기</button>
+    </form>
+    <div class="gb-list" id="gbList"></div>
+  </section>
+
+  <!-- 07. R.S.V.P -->
+  <section class="sheet tight-top" id="rsvp">
+    <div class="sheet-meta">
+      <span class="paren">( 07 )</span>
+      <span class="ul">참석 여부</span>
+    </div>
+    <div class="sec-head">
+      <h2>R.S.V.P</h2>
+    </div>
+    <form id="rsvpForm">
+      <div class="field">
+        <span class="flabel">( SIDE )</span>
+        <div class="seg" id="rsvSide">
+          <button type="button" class="active" data-v="신랑측">신랑측</button>
+          <button type="button" data-v="신부측">신부측</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="flabel">( ATTEND )</span>
+        <div class="seg" id="rsvAttend">
+          <button type="button" class="active" data-v="참석">참석할게요</button>
+          <button type="button" data-v="불참">아쉽게 불참</button>
+        </div>
+      </div>
+      <div class="field">
+        <label class="flabel" for="rsvName">( NAME )</label>
+        <input class="input" id="rsvName" type="text" placeholder="성함을 입력해 주세요">
+      </div>
+      <div class="field">
+        <label class="flabel" for="rsvCount">( COUNT )</label>
+        <input class="input" id="rsvCount" type="number" min="1" max="10" value="1" inputmode="numeric">
+      </div>
+      <button type="submit" class="btn-solid">참석 여부 전달하기</button>
+      <p class="rsvp-sum" id="rsvSum"></p>
+    </form>
+  </section>
+
+  <!-- SHARE Footer -->
+  <footer class="foot" id="share">
+    <img class="divider-swans" src="art-swans-clear.png" alt="백조 한 쌍 일러스트">
+    <span class="foot-rule" aria-hidden="true"></span>
+    <p class="share-label">SHARE</p>
+    <p class="share-sub">소중한 분들에게 전해주세요</p>
+    <div class="share-btns">
+      <button type="button" class="share-btn" id="shareKakao" aria-label="카카오톡으로 공유하기">
+        <span class="share-icon"><svg class="fill" viewBox="0 0 24 24"><path d="M12 3.6c-5.2 0-9.4 3.3-9.4 7.4 0 2.5 1.5 4.7 3.9 6.1l-.8 3.1c-.1.4.3.7.6.5l3.7-2.3c.6.1 1.3.2 2 .2 5.2 0 9.4-3.3 9.4-7.6S17.2 3.6 12 3.6Z"/></svg></span>
+        <span>KAKAO</span>
+      </button>
+      <button type="button" class="share-btn" id="shareLink" aria-label="링크 복사하기">
+        <span class="share-icon"><svg viewBox="0 0 24 24"><path d="M10.2 13.4a4.6 4.6 0 0 0 6.5.5l2.6-2.6a4.6 4.6 0 0 0-6.5-6.5l-1.5 1.5"/><path d="M13.8 10.6a4.6 4.6 0 0 0-6.5-.5l-2.6 2.6a4.6 4.6 0 0 0 6.5 6.5l1.5-1.5"/></svg></span>
+        <span>LINK</span>
+      </button>
+      <button type="button" class="share-btn" id="shareMore" aria-label="더보기 공유하기">
+        <span class="share-icon"><svg viewBox="0 0 24 24"><path d="M12 15.5V4.5"/><path d="M8.2 8.3 12 4.5l3.8 3.8"/><path d="M5.5 13.5v4.2a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-4.2"/></svg></span>
+        <span>MORE</span>
+      </button>
+    </div>
+    <p class="foot-sign">( HYEONGI ) &nbsp; ( MYEONGJIN )</p>
+  </footer>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <button type="button" class="lb-close" id="lbClose" aria-label="닫기">×</button>
+  <button type="button" class="lb-nav prev" id="lbPrev" aria-label="이전 사진">‹</button>
+  <img id="lbImg" src="" alt="확대 사진">
+  <button type="button" class="lb-nav next" id="lbNext" aria-label="다음 사진">›</button>
+  <span class="lb-count" id="lbCount"></span>
+</div>
+
+<!-- Contact Modal -->
+<div class="modal" id="contactModal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <button type="button" class="modal-close" id="contactClose" aria-label="닫기">×</button>
+    <p class="paren" style="margin-bottom:6px;">( CONTACT )</p>
+    <h3 style="font-size:17px;margin-bottom:18px;">연락처</h3>
+    <div class="contact-row"><span>신랑 <strong>김현기</strong></span><a href="tel:01093351320">CALL</a></div>
+    <div class="contact-row"><span>신부 <strong>한명진</strong></span><a href="tel:01055299509">CALL</a></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var toastTimer;
+  function showToast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-9999px';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta); return ok;
+  }
+  function copyText(text, msg) {
+    if (legacyCopy(text)) { showToast(msg); return; }
+    showToast('길게 눌러 복사해 주세요: ' + text);
+  }
+
+  /* BGM */
+  var audio = $('bgm'), bgmBtn = $('bgmToggle'), userPaused = false, started = false;
+  audio.volume = 0.55;
+  function syncBgm() { bgmBtn.classList.toggle('playing', !audio.paused); }
+  function tryPlay() {
+    if (userPaused || started) return;
+    var p = audio.play();
+    if (p && p.then) p.then(function () { started = true; syncBgm(); }).catch(function () {});
+  }
+  tryPlay();
+  ['touchstart','click'].forEach(function (ev) {
+    document.addEventListener(ev, function () { if (!userPaused && audio.paused) tryPlay(); }, { once: true, passive: true });
+  });
+  bgmBtn.addEventListener('click', function () {
+    if (audio.paused) { userPaused = false; audio.play().then(syncBgm).catch(function () {}); }
+    else { userPaused = true; audio.pause(); syncBgm(); }
+  });
+
+  /* Countdown */
+  var target = new Date('2027-05-01T17:40:00+09:00').getTime();
+  function tick() {
+    var diff = Math.max(0, target - Date.now());
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor((diff % 86400000) / 3600000);
+    var m = Math.floor((diff % 3600000) / 60000);
+    var s = Math.floor((diff % 60000) / 1000);
+    $('cdD').textContent = d;
+    $('cdH').textContent = String(h).padStart(2, '0');
+    $('cdM').textContent = String(m).padStart(2, '0');
+    $('cdS').textContent = String(s).padStart(2, '0');
+    $('cdText').textContent = d + '일';
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* Slider */
+  (function () {
+    var slider = $('galSlider'), dotsWrap = $('galDots'), countEl = $('galCount');
+    var slides = Array.prototype.slice.call(slider.querySelectorAll('.gal-slide'));
+    var total = slides.length, current = 0;
+    var dots = slides.map(function (_, i) {
+      var d = document.createElement('button');
+      d.type = 'button'; d.className = 'gal-dot' + (i === 0 ? ' active' : '');
+      d.addEventListener('click', function () { go(i); });
+      dotsWrap.appendChild(d); return d;
+    });
+    function ui(i) {
+      current = Math.max(0, Math.min(total - 1, i));
+      dots.forEach(function (d, k) { d.classList.toggle('active', k === current); });
+      countEl.textContent = (current + 1) + ' / ' + total;
+    }
+    function go(i) {
+      var n = (i + total) % total;
+      slider.scrollTo({ left: slider.clientWidth * n, behavior: 'smooth' });
+      ui(n);
+    }
+    $('galPrev').addEventListener('click', function () { go(current - 1); });
+    $('galNext').addEventListener('click', function () { go(current + 1); });
+    var t;
+    slider.addEventListener('scroll', function () {
+      clearTimeout(t);
+      t = setTimeout(function () { if (slider.clientWidth > 0) ui(Math.round(slider.scrollLeft / slider.clientWidth)); }, 60);
+    }, { passive: true });
+  })();
+
+  /* Lightbox */
+  var items = Array.prototype.slice.call(document.querySelectorAll('.gal-item')), srcs = [], lbIdx = 0;
+  items.forEach(function (el) { srcs[Number(el.getAttribute('data-i'))] = el.querySelector('img').getAttribute('src'); });
+  function openLb(i) {
+    lbIdx = (i + srcs.length) % srcs.length;
+    $('lbImg').src = srcs[lbIdx];
+    $('lbCount').textContent = (lbIdx + 1) + ' / ' + srcs.length;
+    $('lightbox').classList.add('open');
+  }
+  items.forEach(function (el) { el.addEventListener('click', function () { openLb(Number(el.getAttribute('data-i'))); }); });
+  $('lbClose').addEventListener('click', function () { $('lightbox').classList.remove('open'); });
+  $('lbPrev').addEventListener('click', function () { openLb(lbIdx - 1); });
+  $('lbNext').addEventListener('click', function () { openLb(lbIdx + 1); });
+  $('lightbox').addEventListener('click', function (e) { if (e.target === $('lightbox')) $('lightbox').classList.remove('open'); });
+
+  /* Contact */
+  $('contactBtn').addEventListener('click', function () { $('contactModal').classList.add('open'); });
+  $('contactClose').addEventListener('click', function () { $('contactModal').classList.remove('open'); });
+  $('contactModal').addEventListener('click', function (e) { if (e.target === $('contactModal')) $('contactModal').classList.remove('open'); });
+
+  /* Address & Account copy + Tabs */
+  $('copyAddr').addEventListener('click', function () { copyText('서울 영등포구 여의대방로 259 서울 공군호텔', '주소가 복사되었어요'); });
+  Array.prototype.slice.call(document.querySelectorAll('.acc-tab')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var tab = btn.getAttribute('data-tab');
+      document.querySelectorAll('.acc-tab').forEach(function (b) { b.classList.toggle('active', b === btn); });
+      $('tab-groom').classList.toggle('active', tab === 'groom');
+      $('tab-bride').classList.toggle('active', tab === 'bride');
+    });
+  });
+  Array.prototype.slice.call(document.querySelectorAll('.btn-copy')).forEach(function (btn) {
+    btn.addEventListener('click', function () { copyText(btn.getAttribute('data-copy'), '계좌번호가 복사되었어요'); });
+  });
+
+  /* Guestbook & RSVP (localStorage) */
+  var PK = 'mellow_';
+  function renderGb() {
+    var list = $('gbList'), arr = [];
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf(PK + 'gb:') === 0) {
+        try { arr.push(JSON.parse(localStorage.getItem(k))); } catch (e) {}
+      }
+    }
+    arr.sort(function (a, b) { return b.ts - a.ts; });
+    list.innerHTML = arr.map(function (it) {
+      var d = new Date(it.ts);
+      var ds = d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
+      return '<div class="gb-item"><div class="gb-head"><strong>' + it.name.replace(/</g,'&lt;') + '</strong><span>' + ds + '</span></div><div class="gb-msg">' + it.msg.replace(/</g,'&lt;') + '</div></div>';
+    }).join('');
+  }
+  $('gbForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('gbName').value.trim(), msg = $('gbMsg').value.trim();
+    if (!name || !msg) { showToast('이름과 메시지를 입력해 주세요'); return; }
+    var ts = Date.now();
+    try { localStorage.setItem(PK + 'gb:' + ts, JSON.stringify({ name: name, msg: msg, ts: ts })); } catch (err) {}
+    $('gbName').value = ''; $('gbMsg').value = '';
+    renderGb(); showToast('축하 메시지가 남겨졌어요');
+  });
+  renderGb();
+
+  function setupSeg(id) {
+    var val = document.querySelector('#' + id + ' .active').getAttribute('data-v');
+    document.querySelectorAll('#' + id + ' button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('#' + id + ' button').forEach(function (x) { x.classList.remove('active'); });
+        b.classList.add('active'); val = b.getAttribute('data-v');
+      });
+    });
+    return function () { return val; };
+  }
+  var getSide = setupSeg('rsvSide'), getAttend = setupSeg('rsvAttend');
+  function renderRsvp() {
+    var total = 0, yes = 0;
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf(PK + 'rsvp:') === 0) {
+        try { var it = JSON.parse(localStorage.getItem(k)); total++; if (it.attend === '참석') yes += Number(it.count || 1); } catch (e) {}
+      }
+    }
+    $('rsvSum').textContent = total ? ('현재 회신 ' + total + '건 · 참석 ' + yes + '명') : '';
+  }
+  $('rsvpForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('rsvName').value.trim(), count = Number($('rsvCount').value || 1);
+    if (!name) { showToast('성함을 입력해 주세요'); return; }
+    var ts = Date.now();
+    try { localStorage.setItem(PK + 'rsvp:' + ts, JSON.stringify({ name: name, side: getSide(), attend: getAttend(), count: count, ts: ts })); } catch (err) {}
+    $('rsvName').value = ''; $('rsvCount').value = '1';
+    renderRsvp(); showToast('참석 여부가 전달되었어요');
+  });
+  renderRsvp();
+
+  /* Share */
+  function nativeShare(msg) {
+    var data = { title: document.title, text: '김현기 ♥ 한명진 결혼식에 초대합니다', url: location.href };
+    if (navigator.share) { navigator.share(data).catch(function (err) { if (err && err.name !== 'AbortError') copyText(location.href, msg); }); }
+    else copyText(location.href, msg);
+  }
+  $('shareKakao').addEventListener('click', function () { nativeShare('링크가 복사되었어요. 카카오톡에 붙여 넣어 주세요'); });
+  $('shareLink').addEventListener('click', function () { copyText(location.href, '링크가 복사되었어요'); });
+  $('shareMore').addEventListener('click', function () { nativeShare('링크가 복사되었어요. 카카오톡에 붙여 넣어 주세요'); });
+})();
+</script>
+</body>
+</html>
