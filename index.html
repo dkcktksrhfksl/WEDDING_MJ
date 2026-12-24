@@ -26,6 +26,8 @@
   --bg: #F3F1EC;
   --paper: #FAF8F4;
   --paper-deep: #F2EFE8;
+  --sand: #F4F1EA;
+  --line-soft: rgba(26, 26, 26, 0.09);
   --ink: #1A1A1A;
   --muted: #6C665D;
   --line: rgba(26, 26, 26, 0.14);
@@ -148,39 +150,50 @@ mark.hl {
   padding: 0 2px;
 }
 
-/* 0. Hero Sheet */
+/* 0. Hero — photo -> names -> date -> title/art */
 .hero {
   background: var(--paper);
-  padding: 58px 24px 66px;
+  padding: 66px 20px 54px;
   text-align: center;
   position: relative;
 }
+.hero .sheet-meta {
+  max-width: 340px;
+  margin: 0 auto 16px;
+}
+.hero .cover-photo-wrap { margin-top: 0; }
+.hero .cover-caption { margin-top: 12px; }
 .hero-title {
   font-family: var(--serif);
-  font-size: 56px;
+  font-size: 46px;
   line-height: 0.88;
   font-weight: 400;
   color: var(--ink);
   transform: scaleX(0.82);
   transform-origin: center;
-  margin-bottom: 42px;
+  margin-bottom: 0;
 }
 .hero-title em {
   display: block;
   font-style: italic;
-  font-size: 46px;
+  font-size: 38px;
   margin-top: 2px;
 }
 .hero-art {
-  width: 224px;
-  max-width: 68%;
+  width: 150px;
+  max-width: 46%;
   height: auto;
   display: block;
-  margin: 0 auto 44px;
+  margin: 16px auto 0;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
 }
-.hero-date-wrap { margin-bottom: 48px; }
+.hero-brand {
+  margin-top: 38px;
+  padding-top: 30px;
+  border-top: 1px solid var(--line);
+}
+.hero-date-wrap { margin: 22px 0 0; }
 .hero-date {
   display: inline-block;
   font-size: 11.5px;
@@ -195,7 +208,7 @@ mark.hl {
   align-items: end;
   gap: 8px;
   max-width: 340px;
-  margin: 0 auto;
+  margin: 32px auto 0;
 }
 .hero-person { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .hero-person .kr { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; color: var(--muted); }
@@ -215,17 +228,14 @@ mark.hl {
   color: var(--ink);
 }
 
-/* Stacked editorial sheet */
+/* Flat editorial section — alternating paper / sand tones, thin rule */
 .sheet {
   background: var(--paper);
-  border-radius: 26px 26px 0 0;
-  box-shadow: 0 -10px 28px rgba(26, 26, 26, 0.06);
-  padding: 26px 22px 46px;
+  padding: 50px 22px 56px;
   position: relative;
-  margin-top: -18px;
-  border-top: 1px solid rgba(26,26,26,0.06);
+  border-top: 1px solid var(--line-soft);
 }
-.sheet.tight-top { margin-top: 0; border-radius: 0; box-shadow: none; border-top: 1px solid var(--line); }
+.sheet.alt { background: var(--sand); }
 
 .sheet-meta {
   display: flex;
@@ -241,8 +251,8 @@ mark.hl {
 }
 
 .cover-photo-wrap {
-  width: 72%;
-  max-width: 268px;
+  width: 100%;
+  max-width: 340px;
   margin: 14px auto 0;
   overflow: hidden;
   background: var(--paper-deep);
@@ -254,8 +264,8 @@ mark.hl {
   filter: grayscale(100%) contrast(1.04);
 }
 .cover-caption {
-  width: 72%;
-  max-width: 268px;
+  width: 100%;
+  max-width: 340px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -641,7 +651,7 @@ mark.hl {
 .rsvp-sum { text-align: center; font-size: 12px; color: var(--muted); margin-top: 12px; }
 
 /* SHARE Footer */
-.foot { padding: 48px 24px 24px; text-align: center; border-top: 1px solid var(--line); }
+.foot { padding: 52px 24px 28px; text-align: center; background: var(--paper); border-top: 1px solid var(--line-soft); }
 .foot-rule { display: block; width: 28px; height: 1px; margin: 0 auto 28px; background: rgba(26,26,26,0.28); }
 .share-label { font-size: 12px; font-weight: 600; letter-spacing: 5px; padding-left: 5px; color: var(--muted); margin-bottom: 10px; }
 .share-sub { font-size: 14.5px; color: var(--ink); margin-bottom: 26px; }
@@ -707,12 +717,18 @@ mark.hl {
 
 <div class="page">
 
-  <!-- 0. Hero -->
+  <!-- 0. Hero (photo -> names -> date -> title/art) -->
   <header class="hero">
-    <h1 class="hero-title">Wedding<em>(a little love story)</em></h1>
-    <img class="hero-art" src="art-dove-pixel-clear.png" alt="픽셀 비둘기와 별 일러스트">
-    <div class="hero-date-wrap">
-      <span class="hero-date">MAY 01, 2027 (SAT)</span>
+    <div class="sheet-meta">
+      <span class="paren">( WE ARE GETTING MARRIED )</span>
+      <span class="ul">2027</span>
+    </div>
+    <div class="cover-photo-wrap">
+      <img src="hero.jpg" alt="김현기 한명진 웨딩 메인 사진">
+    </div>
+    <div class="cover-caption">
+      <span>HYEONGI + MYEONGJIN</span>
+      <span class="date-ul">05.01 (SAT)</span>
     </div>
     <div class="hero-names-row">
       <div class="hero-person">
@@ -725,25 +741,17 @@ mark.hl {
         <span class="en">MYEONGJIN</span>
       </div>
     </div>
+    <div class="hero-date-wrap">
+      <span class="hero-date">MAY 01, 2027 (SAT)</span>
+    </div>
+    <div class="hero-brand">
+      <h1 class="hero-title">Wedding<em>(a little love story)</em></h1>
+      <img class="hero-art" src="art-dove-pixel-clear.png" alt="픽셀 비둘기와 별 일러스트">
+    </div>
   </header>
 
-  <!-- Stacked Cover Photo Sheet -->
-  <section class="sheet">
-    <div class="sheet-meta">
-      <span class="paren">( WE ARE GETTING MARRIED )</span>
-      <span class="ul">2027</span>
-    </div>
-    <div class="cover-photo-wrap">
-      <img src="hero.jpg" alt="김현기 한명진 웨딩 메인 사진">
-    </div>
-    <div class="cover-caption">
-      <span>HYEONGI + MYEONGJIN</span>
-      <span class="date-ul">05.01 (SAT)</span>
-    </div>
-  </section>
-
   <!-- 01. Invitation -->
-  <section class="sheet tight-top" id="invitation">
+  <section class="sheet alt" id="invitation">
     <div class="sheet-meta">
       <span class="paren">( 01 )</span>
       <span class="ul">초대합니다</span>
@@ -791,7 +799,7 @@ mark.hl {
   </section>
 
   <!-- 02. The Day -->
-  <section class="sheet tight-top" id="date">
+  <section class="sheet" id="date">
     <div class="sheet-meta">
       <span class="paren">( 02 )</span>
       <span class="ul">예식 일시</span>
@@ -832,10 +840,41 @@ mark.hl {
     </div>
   </section>
 
-  <!-- 03. Gallery -->
-  <section class="sheet tight-top" id="gallery">
+  <!-- 03. Location (moved up) -->
+  <section class="sheet alt" id="location">
     <div class="sheet-meta">
       <span class="paren">( 03 )</span>
+      <span class="ul">오시는 길</span>
+    </div>
+    <div class="sec-head">
+      <h2>Location</h2>
+    </div>
+    <p class="loc-venue">서울 공군호텔</p>
+    <p class="loc-hall">3층 그랜드볼룸</p>
+    <p class="loc-addr">서울 영등포구 여의대방로 259</p>
+    <div class="map-box">
+      <iframe src="https://maps.google.com/maps?q=37.5103,126.9247&z=16&output=embed" loading="lazy" title="서울 공군호텔 지도"></iframe>
+    </div>
+    <div class="loc-actions">
+      <a href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%EA%B3%B5%EA%B5%B0%ED%98%B8%ED%85%94" target="_blank" rel="noopener">지도 앱으로 열기</a>
+      <button type="button" id="copyAddr">주소 복사</button>
+    </div>
+    <div class="info-list">
+      <div class="info-row">
+        <h4>지하철</h4>
+        <p><mark class="hl">1호선 · 신림선 대방역 5번 출구</mark> — 도보 5분<br>신림선 서울지방병무청역 2번 출구 — 도보 9분<br>7호선 보라매역 7번 출구 — 도보 15분</p>
+      </div>
+      <div class="info-row">
+        <h4>주차 안내</h4>
+        <p>지상·지하주차장 <mark class="hl">600~1,000대</mark> 이용 가능하며, 만차 시 군인아파트 우주마루(150대)로 안내됩니다. <mark class="hl">하객 3시간 무료 주차</mark>가 제공됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Gallery -->
+  <section class="sheet" id="gallery">
+    <div class="sheet-meta">
+      <span class="paren">( 04 )</span>
       <span class="ul">우리의 순간</span>
     </div>
     <div class="sec-head">
@@ -876,39 +915,8 @@ mark.hl {
     <p class="gal-hint">사진을 누르면 크게 볼 수 있어요</p>
   </section>
 
-  <!-- 04. Location -->
-  <section class="sheet tight-top" id="location">
-    <div class="sheet-meta">
-      <span class="paren">( 04 )</span>
-      <span class="ul">오시는 길</span>
-    </div>
-    <div class="sec-head">
-      <h2>Location</h2>
-    </div>
-    <p class="loc-venue">서울 공군호텔</p>
-    <p class="loc-hall">3층 그랜드볼룸</p>
-    <p class="loc-addr">서울 영등포구 여의대방로 259</p>
-    <div class="map-box">
-      <iframe src="https://maps.google.com/maps?q=37.5103,126.9247&z=16&output=embed" loading="lazy" title="서울 공군호텔 지도"></iframe>
-    </div>
-    <div class="loc-actions">
-      <a href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%EA%B3%B5%EA%B5%B0%ED%98%B8%ED%85%94" target="_blank" rel="noopener">지도 앱으로 열기</a>
-      <button type="button" id="copyAddr">주소 복사</button>
-    </div>
-    <div class="info-list">
-      <div class="info-row">
-        <h4>지하철</h4>
-        <p><mark class="hl">1호선 · 신림선 대방역 5번 출구</mark> — 도보 5분<br>신림선 서울지방병무청역 2번 출구 — 도보 9분<br>7호선 보라매역 7번 출구 — 도보 15분</p>
-      </div>
-      <div class="info-row">
-        <h4>주차 안내</h4>
-        <p>지상·지하주차장 <mark class="hl">600~1,000대</mark> 이용 가능하며, 만차 시 군인아파트 우주마루(150대)로 안내됩니다. <mark class="hl">하객 3시간 무료 주차</mark>가 제공됩니다.</p>
-      </div>
-    </div>
-  </section>
-
   <!-- 05. With Gratitude -->
-  <section class="sheet tight-top" id="account">
+  <section class="sheet alt" id="account">
     <div class="sheet-meta">
       <span class="paren">( 05 )</span>
       <span class="ul">마음 전하실 곳</span>
@@ -966,7 +974,7 @@ mark.hl {
   </section>
 
   <!-- 06. Guest Book -->
-  <section class="sheet tight-top" id="guestbook">
+  <section class="sheet" id="guestbook">
     <div class="sheet-meta">
       <span class="paren">( 06 )</span>
       <span class="ul">방명록</span>
@@ -989,7 +997,7 @@ mark.hl {
   </section>
 
   <!-- 07. R.S.V.P -->
-  <section class="sheet tight-top" id="rsvp">
+  <section class="sheet alt" id="rsvp">
     <div class="sheet-meta">
       <span class="paren">( 07 )</span>
       <span class="ul">참석 여부</span>
